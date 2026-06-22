@@ -1,0 +1,227 @@
+# Découverte de modèles d'IA multimodaux : Audio → Texte → IA → Audio
+
+Pipeline complet permettant de transformer un fichier audio en texte, de générer une réponse grâce à un modèle de langage, puis de convertir cette réponse en audio.
+
+## Fonctionnement
+
+Le projet enchaîne trois étapes :
+
+1. **Speech-to-Text (STT)** : transcription audio avec Whisper
+2. **Text-to-Text (TTT)** : génération d'une réponse avec TinyLlama
+3. **Text-to-Speech (TTS)** : synthèse vocale avec gTTS
+
+Flux complet :
+
+Audio → Texte → LLM → Audio
+
+---
+
+## Architecture du projet
+
+```text
+STT-to-TTT-to-TTS/
+├── main.py
+├── Stt.py
+├── Ttt.py
+├── Tts.py
+├── requirements.txt
+├── README.md
+└── venv/
+```
+
+---
+
+## Prérequis
+
+### Logiciels
+
+* Python 3.10 ou 3.11 recommandé
+* pip
+* Git (optionnel)
+* FFmpeg
+
+### Configuration recommandée
+
+* RAM : 8 Go minimum
+* 16 Go recommandés
+* GPU NVIDIA optionnel mais conseillé
+
+---
+
+## Installation
+
+### 1. Cloner le projet
+
+```bash
+git clone <url_du_repo>
+cd STT-to-TTT-to-TTS
+```
+
+### 2. Créer un environnement virtuel
+
+Windows :
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+Linux / macOS :
+
+```bash
+python -m venv venv
+source venv/bin/activate
+```
+
+### 3. Installer les dépendances
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Installation de FFmpeg
+
+Whisper nécessite FFmpeg pour charger les fichiers audio.
+
+### Windows (Winget)
+
+```powershell
+winget install Gyan.FFmpeg
+```
+
+Fermer puis rouvrir le terminal.
+
+Vérifier :
+
+```powershell
+ffmpeg -version
+```
+
+### Linux
+
+```bash
+sudo apt install ffmpeg
+```
+
+### macOS
+
+```bash
+brew install ffmpeg
+```
+
+Vérification :
+
+```bash
+ffmpeg -version
+```
+
+---
+
+## Utilisation
+
+### Pipeline complet
+
+```bash
+python main.py mon_audio.wav
+```
+
+Exemple :
+
+```bash
+python main.py daddys-home.wav
+```
+
+---
+
+## Fichiers générés
+
+| Fichier             | Description                   |
+| ------------------- | ----------------------------- |
+| transcription.json  | Résultat brut de Whisper      |
+| response.txt        | Réponse générée par TinyLlama |
+| output_response.mp3 | Réponse convertie en audio    |
+
+---
+
+## Modèles utilisés
+
+| Étape | Modèle                             |
+| ----- | ---------------------------------- |
+| STT   | openai/whisper-large-v3            |
+| TTT   | TinyLlama/TinyLlama-1.1B-Chat-v1.0 |
+| TTS   | gTTS                               |
+
+---
+
+## Dépannage
+
+### ModuleNotFoundError: No module named 'transformers'
+
+Installer Transformers :
+
+```bash
+pip install transformers
+```
+
+ou :
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+### ValueError: ffmpeg was not found
+
+Installer FFmpeg puis vérifier :
+
+```bash
+ffmpeg -version
+```
+
+Si FFmpeg vient d'être installé sous Windows, fermer puis rouvrir le terminal.
+
+---
+
+### CUDA out of memory
+
+Utiliser un modèle Whisper plus léger :
+
+```python
+openai/whisper-base
+```
+
+ou :
+
+```python
+openai/whisper-medium
+```
+
+---
+
+### Le premier lancement est très long
+
+C'est normal.
+
+Les modèles sont téléchargés depuis HuggingFace lors de la première exécution puis mis en cache localement.
+
+Les lancements suivants seront beaucoup plus rapides.
+
+---
+
+## Exemple de commande complète
+
+```bash
+python main.py mon_audio.wav
+```
+
+Résultats :
+
+* transcription.json
+* response.txt
+* output_response.mp3
+
+```
+```

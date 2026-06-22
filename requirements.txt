@@ -1,0 +1,25 @@
+# Dépendances du projet Audio et Texte
+# Installer avec : pip install -r requirements.txt
+
+# --- STT : Speech-to-Text ---
+# Bibliothèque HuggingFace pour charger et utiliser Whisper
+transformers>=4.40.0
+# Accélération des calculs (inférence PyTorch)
+torch>=2.1.0
+# Traitement audio (requis par Whisper)
+librosa>=0.10.0
+soundfile>=0.12.0
+# Accélère le décodage Whisper
+accelerate>=0.27.0
+
+# --- TTT : Text-to-Text (LLM) ---
+# Inclus dans transformers, mais sentencepiece requis par certains tokenizers
+sentencepiece>=0.2.0
+
+# --- TTS : Text-to-Speech ---
+# Solution légère utilisée par défaut
+gTTS>=2.5.0
+
+# --- Optionnel : TTS locale haute qualité (Coqui TTS) ---
+# Décommenter si vous souhaitez utiliser synthesize_with_coqui() dans tts.py
+# TTS>=0.22.0
